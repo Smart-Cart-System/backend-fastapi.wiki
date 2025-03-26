@@ -34,10 +34,10 @@
   - `currency` (str): The currency of the payment.
   - `redirect_url` (str): The URL to redirect after payment.
   - `callback_url` (str): The webhook URL for payment notifications.
+___________________________________________________
 
-
-**### WebSocket Notification in Payment Webhook**
-## # ## ### **Scenarios When WebSocket Messages Are Sent**
+# **### WebSocket Notification in Payment Webhook**
+### ## # ## ### **Scenarios When WebSocket Messages Are Sent**
 
 1. **Payment Successful:**
    - When the transaction is marked as `successful`, a WebSocket message is sent to notify the client.
