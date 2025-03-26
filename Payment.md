@@ -44,3 +44,60 @@ fetch(`http://<your-server-address>/customer-session/qr/${cartId}`)
 ---
 
 
+
+## **Endpoint: Scan QR Code**
+
+### **URL**
+```
+POST /customer-session/scan-qr
+```
+
+### **Description**
+Processes a scanned QR code and creates a customer session if the QR code is valid.
+
+### **Request Body**
+- **JSON Object**:
+  - `token` (string): The token extracted from the scanned QR code.
+
+### **Response**
+- **200 OK**: Returns the created session details.
+  - **Response Body**:
+    ```json
+    {
+      "session_id": 1,
+      "user_id": 42,
+      "cart_id": 123,
+      "is_active": true,
+      "created_at": "2023-10-01T12:00:00Z"
+    }
+    ```
+- **401 Unauthorized**: If the QR code is invalid or expired.
+- **404 Not Found**: If the cart associated with the QR code does not exist.
+- **400 Bad Request**: If the cart is not available.
+
+### **Example Usage**
+```javascript
+const qrToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."; // Replace with the actual token
+fetch("http://<your-server-address>/customer-session/scan-qr", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ token: qrToken }),
+})
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Failed to scan QR code");
+    }
+    return response.json();
+  })
+  .then(session => {
+    console.log("Session created:", session);
+    // Handle the session details (e.g., redirect to a new page)
+  })
+  .catch(error => {
+    console.error("Error scanning QR code:", error);
+  });
+```
+
+---
