@@ -37,7 +37,7 @@
 ___________________________________________________
 
 # **### WebSocket Notification in Payment Webhook**
-### ## # ## ### **Scenarios When WebSocket Messages Are Sent**
+### ## # ##  **Scenarios When WebSocket Messages Are Sent**
 
 1. **Payment Successful:**
    - When the transaction is marked as `successful`, a WebSocket message is sent to notify the client.
