@@ -99,11 +99,3 @@ fetch("http://<your-server-address>/customer-session/scan-qr", {
 ```
 
 ---
-
-### **Notes for Front-End Team**
-1. **QR Code Display**: Use the `get_qr` endpoint to fetch and display the QR code for a specific cart.
-2. **QR Code Scanning**: After scanning the QR code, extract the token and send it to the `scan_qr_code` endpoint to create a session.
-3. **Error Handling**: Ensure proper error handling for cases like expired QR codes, invalid tokens, or unavailable carts.
-4. **Session Details**: Use the session details returned by the `scan_qr_code` endpoint to manage the user's session on the front end.
-
-This documentation should help the front-end team integrate the QR code functionality seamlessly.
