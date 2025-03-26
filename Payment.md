@@ -11,8 +11,6 @@
 - **Response**:
   - **201 Created**: Payment created successfully.
   - **500 Internal Server Error**: Failed to create the payment.
-- **Headers**:
-  - `Location`: URL to retrieve the payment details.
 
 #### 2. **Get Payment**
 - **URL**: `/payment/get-payment/{session_id}`
