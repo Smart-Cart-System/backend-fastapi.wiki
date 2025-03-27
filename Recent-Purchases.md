@@ -155,30 +155,3 @@ Returned when an unexpected server error occurs.
 
 1. **Authentication**: Always include a valid JWT token in the Authorization header.
 2. **Session History**: This endpoint returns all sessions for a user, making it suitable for displaying shopping history.
-3. **Rendering Products**:
-   - The `items` array contains all products in a session
-   - Each item has complete product details in the `product` object
-   - The `product` field could be `null` if the product data is not available
-4. **Cart Totals**:
-   - Use `total_price` for displaying the cart subtotal
-   - Use `item_count` for displaying the number of items in the cart
-5. **Empty State Handling**: If a user has no sessions, handle the 404 response gracefully in the UI.
-6. **Image Rendering**: Product images are available in the `image_url` field within each product.
-7. **Multilingual Support**: Product descriptions are available in both English (`description`) and Arabic (`description_ar`).
-
-## Pagination
-
-This endpoint currently does not support pagination. All sessions are returned in a single request.
-
-## Use Cases
-
-- Display user's shopping history
-- Show detailed information about past purchases
-- Calculate spending analytics for the user
-- Implement re-order functionality from previous sessions
-
-## Additional Notes
-
-- Session cart items are grouped by session ID
-- Cart items include both quantity-based items and weight-based items (`saved_weight`)
-- All monetary values are in the default currency (presumably EGP)
