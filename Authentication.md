@@ -6,7 +6,18 @@
 - **URL**: `/auth/signup`
 - **Method**: `POST`
 - **Description**: Creates a new user account with hashed password storage.
-- **Request Body**: `UserCreate` schema
+- **Request Body**: `UserCreate` schema (JSON format)
+  ```json
+  {
+    "username": "string",
+    "email": "string",
+    "password": "string",
+    "mobile_number": "string",
+    "age": "integer",
+    "full_name": "string",
+    "address": "string"
+  }
+  ```
 - **Response**:
   - **200 OK**: User created successfully, returns `User` schema.
   - **400 Bad Request**: Username already registered.
