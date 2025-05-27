@@ -6,6 +6,7 @@
 - **URL**: `/auth/signup`
 - **Method**: `POST`
 - **Description**: Creates a new user account with hashed password storage.
+- **Address**: can be null.
 - **Request Body**: `UserCreate` schema (JSON format)
   ```json
   {
