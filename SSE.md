@@ -30,13 +30,6 @@
   - `token` (str): Bearer authentication token.
   - `event_type` (str): Type of authentication event.
 
-#### 3. **`CheckoutEvent`**
-- **Fields**:
-  - `session_id` (int): The ID of the customer session.
-  - `token` (str): Bearer authentication token.
-  - `receipt_id` (str): Unique receipt identifier.
-  - `total_amount` (float): Final checkout amount.
-  - `items_count` (int): Number of items in the cart.
 
 ### **SSE Event Types**
 
@@ -64,22 +57,6 @@
        "session_id": 456,
        "token": "Bearer eyJ0eXAiOiJKV1QiLCJhbGc...",
        "event_type": "session-started"
-     }
-     ```
-
-#### **Checkout Events**
-3. **Checkout Completed**
-   - **Event**: `checkout-completed`
-   - **Trigger**: When payment is processed and checkout finishes
-   - **Data**: `CheckoutEvent` with receipt details
-   - **Example**:
-     ```json
-     {
-       "session_id": 456,
-       "token": "Bearer eyJ0eXAiOiJKV1QiLCJhbGc...",
-       "receipt_id": "RCP_789",
-       "total_amount": 25.99,
-       "items_count": 3
      }
      ```
 
