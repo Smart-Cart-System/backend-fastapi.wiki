@@ -5,38 +5,6 @@ This module manages customer shopping sessions and provides real-time hardware c
 
 ---
 
-## **Customer Session Endpoints**
-
-### **Session Management**
-
-#### 1. **Create Session from QR Code**
-- **URL**: `/session/qr-create`
-- **Method**: `POST`
-- **Description**: Creates a new shopping session by scanning a QR code token.
-- **Request Body**: QR token validation data
-- **Response**:
-  - **201 Created**: Session created successfully
-  - **400 Bad Request**: Invalid QR token or cart unavailable
-  - **404 Not Found**: Cart not found
-
-#### 2. **Get Session Details**
-- **URL**: `/session/{session_id}`
-- **Method**: `GET`
-- **Description**: Retrieves session information and status.
-- **Response**: Returns `CustomerSession` object with cart and user details.
-
-#### 3. **Finish Session**
-- **URL**: `/session/{session_id}/finish`
-- **Method**: `POST`
-- **Description**: Ends active session, updates cart status, and triggers hardware cleanup.
-- **Automatic Actions**:
-  - Sets session `is_active = False`
-  - Changes cart status to `'available'`
-  - Logs session duration and statistics
-  - **Sends WebSocket notification to hardware**
-
----
-
 ## **Hardware WebSocket Communication**
 
 ### **WebSocket Endpoint**
