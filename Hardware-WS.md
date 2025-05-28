@@ -8,7 +8,7 @@ This module manages customer shopping sessions and provides real-time hardware c
 ## **Hardware WebSocket Communication**
 
 ### **WebSocket Endpoint**
-- **URL**: `wss://api.duckycart.me:8000/ws/cart`
+- **URL**: `wss://api.duckycart.me:8000/ws/hardware/cart_id`
 - **Protocol**: WebSocket
 - **Description**: Real-time communication channel for hardware cart clients.
 
