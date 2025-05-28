@@ -15,15 +15,13 @@
 **Message Format**:
 ```json
 {
-  "cart_id": 123,
-  "command": "start_session",
-  "session_id": 456
+  "type": "start_session",
+  "data": 456
 }
 ```
 
 **Sent From**: 
 - Function: `create_session()`
-- Location: customer_session.py
 - Timing: After session record is saved to database and cart status updated to `'in_use'`
 
 ---
@@ -34,25 +32,13 @@
 **Message Format**:
 ```json
 {
-  "cart_id": 123,
-  "command": "payment_created", 
-  "session_id": 456
+  "type": "payment_created", 
+  "data": 456
 }
 ```
 
 **Sent From**:
-- Endpoint: `POST /payment/create-payment/{session_id}`
-- Location: `routers/payment.py` (lines 81-85)
 - Timing: After payment record is created and before client notification
-
-**Code Context**:
-```python
-await notify_hardware_clients(
-    cart_id=session.cart_id,
-    command="payment_created",
-    session_id=session_id
-)
-```
 
 ---
 
@@ -62,25 +48,13 @@ await notify_hardware_clients(
 **Message Format**:
 ```json
 {
-  "cart_id": 123,
-  "command": "end_session",
-  "session_id": 456
+  "type": "end_session",
+  "data": 456
 }
 ```
 
 **Sent From**:
-- Function: `finish_session()`
-- Location: customer_session.py (lines 91-95)
 - Timing: After session is deactivated, cart status changed to `'available'`, and analytics logged
-
-**Code Context**:
-```python
-await notify_hardware_clients(
-    cart_id=session.cart_id,
-    command="end_session", 
-    session_id=session_id
-)
-```
 
 ---
 
@@ -91,18 +65,6 @@ await notify_hardware_clients(
 2. **Shopping Period** → No WebSocket messages
 3. **Payment Creation** → `payment_created` command sent  
 4. **Payment Completion** → `end_session` command sent
-
-### **WebSocket Function**
-All messages are sent via:
-```python
-from services.websocket_service import notify_hardware_clients
-
-await notify_hardware_clients(
-    cart_id=int,      # Cart identifier
-    command=str,      # Command type
-    session_id=int    # Session identifier
-)
-```
 
 ---
 
@@ -148,12 +110,12 @@ wss://api.duckycart.me:8000/ws/hardware/cart
 ### **Message Format**
 - **Protocol**: JSON over WebSocket
 - **Encoding**: UTF-8
-- **Structure**: All messages contain `cart_id`, `command`, and `session_id` fields
+- **Structure**: All messages contain `type` (command) and `data` (session_id) fields
 
 ### **Hardware Client Setup**
 Hardware clients should:
 1. Connect to WebSocket endpoint
 2. Listen for incoming JSON messages
-3. Parse `command` field to determine action
-4. Use `cart_id` to verify message relevance
-5. Use `session_id` for session tracking
+3. Parse `type` field to determine action
+4. Use `data` field to get session_id for tracking
+5. Register with specific cart_id for message routing
