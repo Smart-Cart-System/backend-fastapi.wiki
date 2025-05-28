@@ -1,7 +1,7 @@
 # **Hardware WebSocket Communication Module Documentation**
 
 ## **WebSocket Endpoint**
-- **URL**: `wss://api.duckycart.me:8000/ws/cart`
+- **URL**: `wss://api.duckycart.me:8000/ws/hardware/cart`
 - **Protocol**: WebSocket
 - **Description**: Real-time communication channel for hardware cart clients.
 
@@ -142,7 +142,7 @@ Hardware should return to idle state (cleanup, thank you message, reset systems)
 
 ### **Connection URL**
 ```
-wss://api.duckycart.me:8000/ws/cart
+wss://api.duckycart.me:8000/ws/hardware/cart
 ```
 
 ### **Message Format**
