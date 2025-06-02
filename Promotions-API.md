@@ -1,5 +1,3 @@
-# Promotions API
-
 ## Endpoint: Get All Active Promotions
 
 ### URL
