@@ -13,7 +13,6 @@ Authorization: Bearer <your_token>
 ## Base URL
 
 - Development: `http://127.0.0.1:8000`
-- Production: `https://api.duckycart.me`
 
 ## Endpoints
 
