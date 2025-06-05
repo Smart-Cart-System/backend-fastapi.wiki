@@ -70,7 +70,7 @@
 ```
 GET /customer-session/qr/{cart_id}
 ```
-- Hardware cart requests QR code for specific `cart_id`
+- Frontend cart requests QR code for specific `cart_id`
 - Server generates time-limited JWT token containing cart information
 - QR code is created containing the token
 - QR code displayed on cart screen
@@ -79,7 +79,7 @@ GET /customer-session/qr/{cart_id}
 ```
 GET /sse/{cart_id}
 ```
-- Mobile app establishes SSE connection using the same `cart_id`
+- Frontend establishes SSE connection using the same `cart_id`
 - Server creates asyncio queue for the cart
 - Initial connection message sent:
   ```json
@@ -113,15 +113,6 @@ POST /customer-session/scan-qr
   )
   ```
 
-#### **Step 5: Hardware Notification**
-- Parallel WebSocket notification sent to hardware:
-  ```python
-  notify_hardware_clients(
-      cart_id=new_session.cart_id,
-      command="session_started",
-      session_id=new_session.session_id
-  )
-  ```
 
 ### **Frontend Implementation Guide**
 
