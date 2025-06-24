@@ -16,7 +16,7 @@
 ```json
 {
   "type": "start_session",
-  "data": 456
+  "data": sessiodID number
 }
 ```
 
