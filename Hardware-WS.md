@@ -16,10 +16,10 @@
 ```json
 {
   "type": "start_session",
-  "data": sessiodID number
+  "data": 1
 }
 ```
-
+**data** : sessionID for future communication
 **Sent From**: 
 - Function: `create_session()`
 - Timing: After session record is saved to database and cart status updated to `'in_use'`
@@ -93,10 +93,10 @@
 Hardware should initialize shopping mode (display activation, scanner ready, etc.)
 
 ### **On `payment_created`** 
-Hardware should indicate payment is ready (show payment status, guide user to payment)
+Hardware should indicate payment is ready (hold all resources and block any fraud)
 
 ### **On `end_session`**
-Hardware should return to idle state (cleanup, thank you message, reset systems)
+Hardware should return to idle state (cleanup)
 
 ---
 
@@ -104,7 +104,7 @@ Hardware should return to idle state (cleanup, thank you message, reset systems)
 
 ### **Connection URL**
 ```
-wss://api.duckycart.me:8000/ws/hardware/cart
+wss://api.duckycart.me:8000/ws/hardware/cartID
 ```
 
 ### **Message Format**
