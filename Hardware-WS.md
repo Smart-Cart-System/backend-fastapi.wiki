@@ -1,10 +1,10 @@
 # **Hardware WebSocket Communication Module Documentation**
 
 ## **WebSocket Endpoint**
-- **URL**: `wss://api.duckycart.me:8000/ws/hardware/cart`
+- **URL**: `wss://api.duckycart.me:8000/ws/hardware/cartID`
 - **Protocol**: WebSocket
 - **Description**: Real-time communication channel for hardware cart clients.
-
+- **cartID is integer**
 ---
 
 ## **Server-to-Hardware Messages**
